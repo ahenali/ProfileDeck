@@ -6,14 +6,18 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("ProfileDeck")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyTitle("ProfileDeck")]
+[assembly: System.Reflection.AssemblyProduct("ProfileDeck")]
+[assembly: System.Reflection.AssemblyDescription("Opens saved Google Chrome profiles one at a time.")]
+[assembly: System.Reflection.AssemblyCompany("ProfileDeck")]
+[assembly: System.Reflection.AssemblyCopyright("MIT License")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.2.0.0")]
 
 class Profile
 {
@@ -146,19 +150,7 @@ class MainForm : Form
     void SaveChoice()
     {
         if (!Save()) { status.Text = "Couldn't save your choice."; return; }
-        var app = Path.Combine(Application.StartupPath, "ProfileDeck.exe");
-        if (!File.Exists(app)) { status.Text = "Saved. Put ProfileDeck.exe in this folder to use it."; return; }
-        try
-        {
-            var type = Type.GetTypeFromProgID("WScript.Shell");
-            object shell = Activator.CreateInstance(type);
-            object link = type.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell,
-                new object[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "ProfileDeck.lnk") });
-            link.GetType().InvokeMember("TargetPath", BindingFlags.SetProperty, null, link, new object[] { app });
-            link.GetType().InvokeMember("Save", BindingFlags.InvokeMethod, null, link, null);
-            status.Text = "Saved. Use the ProfileDeck icon on your desktop.";
-        }
-        catch (Exception) { status.Text = "Saved. Run ProfileDeck.exe to open them."; }
+        status.Text = "Saved. Run ProfileDeck.exe to open them.";
     }
 
     void Link(Button b, string text, EventHandler click)
