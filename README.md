@@ -1,6 +1,6 @@
 # ProfileDeck
 
-Open several Google Chrome profiles at once, one at a time, so your PC isn't hit with all of them together.
+Open several Google Chrome profiles at once.
 
 ## Use
 1. Put `ProfileDeck.exe` and `ProfileDeckSetup.exe` in one permanent folder.
