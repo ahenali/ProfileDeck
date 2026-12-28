@@ -2,6 +2,8 @@
 
 Open several Google Chrome profiles at once.
 
+It can get annoying to open multiple chrome profiles manually one after another. This program helps you open up all your chrome profiles with ease.
+
 ## Use
 1. Put `ProfileDeck.exe` and `ProfileDeckSetup.exe` in one permanent folder.
 2. Run **ProfileDeckSetup**, tick your profiles and press **Save**.
