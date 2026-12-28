@@ -7,12 +7,6 @@ Open several Google Chrome profiles at once, one at a time, so your PC isn't hit
 2. Run **ProfileDeckSetup**, tick your profiles and press **Save**.
 3. From then on, run **ProfileDeck**. It opens your saved profiles and closes. Pin it to Start or the taskbar for one-click access.
 
-## Why antivirus or EDR may flag it
-ProfileDeck reads Chrome's profile list and launches `chrome.exe` with a profile argument — the same pattern used by some Chrome session-stealing malware, so heuristic scanners sometimes flag unsigned tools that do this. The code has no network access, no shell/COM automation, and does nothing beyond what's described above; you can read all of it in `src/Program.cs`. If your antivirus removes it:
-- Build it yourself with `build.bat` rather than using the downloaded release.
-- Report it as a false positive to your antivirus vendor (for Windows Security: [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/wdsi/filesubmission)).
-- On a work PC, ask your IT admin to allow it — managed EDR tools are usually controlled centrally, not by the user.
-
 ## Requirements
 Windows 10 or 11 and Google Chrome. No installer.
 
